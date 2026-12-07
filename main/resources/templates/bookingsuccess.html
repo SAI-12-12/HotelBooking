@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Booking Successful</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Hotel Booking</a>
+        </div>
+    </nav>
+
+    <!-- Success Message -->
+    <div class="container mt-5">
+
+        <div class="card shadow p-5 text-center">
+
+            <h1 class="text-success">
+                Booking Successful!
+            </h1>
+
+            <p class="lead mt-3">
+                Your hotel booking has been confirmed.
+            </p>
+
+            <hr>
+
+            <h4>Booking Details</h4>
+
+            <div class="text-start mt-4">
+
+                <p>
+                    <strong>Customer Name:</strong>
+                    <span th:text="${booking.customerName}"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span th:text="${booking.customerEmail}"></span>
+                </p>
+
+                <p>
+                    <strong>Hotel:</strong>
+                    <span th:text="${booking.hotel.hotelName}"></span>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    <span th:text="${booking.hotel.location}"></span>
+                </p>
+
+                <p>
+                    <strong>Check-in:</strong>
+                    <span th:text="${booking.checkInDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Check-out:</strong>
+                    <span th:text="${booking.checkOutDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Guests:</strong>
+                    <span th:text="${booking.guests}"></span>
+                </p>
+
+                <h4 class="text-primary mt-3">
+                    Total Price: ₹
+                    <span th:text="${booking.totalPrice}"></span>
+                </h4>
+
+            </div>
+
+            <a href="/" class="btn btn-primary mt-4">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

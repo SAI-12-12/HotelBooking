@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Create Account | GrandStay</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #101d2b;
+            --navy-light: #1b2d40;
+            --gold: #c6a66a;
+            --gold-light: #e4d0a5;
+            --cream: #f8f6f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                linear-gradient(rgba(10,20,31,.83), rgba(10,20,31,.83)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85')
+                center/cover fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: var(--navy);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold-light) !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .navbar-brand i {
+            color: var(--gold);
+        }
+
+        .home-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid var(--gold);
+            padding: 9px 17px;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .home-link:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .main-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 15px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 480px;
+            background: var(--cream);
+            padding: 38px;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0,0,0,.3);
+        }
+
+        .brand-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .register-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7c8792;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            padding: 12px 14px;
+            border: 1px solid #ddd8cd;
+            border-radius: 6px;
+            background: white;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 .2rem rgba(198,166,106,.15);
+        }
+
+        .input-group-text {
+            background: white;
+            border-color: #ddd8cd;
+            color: #a1844d;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 13px;
+            background: var(--navy);
+            color: var(--gold-light);
+            border: 1px solid var(--navy);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: .5px;
+            transition: .3s;
+        }
+
+        .btn-register:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 23px;
+            color: #687481;
+            font-size: 13px;
+        }
+
+        .login-text a {
+            color: #9b7940;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border-top: 1px solid #e5e0d6;
+            margin: 20px 0;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #8b949d;
+            font-size: 11px;
+        }
+
+        @media(max-width: 480px) {
+            .register-box {
+                padding: 27px 21px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-buildings me-2"></i>
+            GrandStay
+        </a>
+
+        <a th:href="@{/}" class="home-link">
+            <i class="bi bi-house me-1"></i>
+            Home
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- REGISTRATION FORM -->
+
+<section class="main-section">
+
+    <div class="register-box">
+
+        <div class="brand-icon">
+            <i class="bi bi-person-plus"></i>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join GrandStay and discover exceptional stays.
+        </p>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <div class="alert alert-danger"
+             th:if="${error != null}"
+             th:text="${error}">
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form th:action="@{/saveUser}"
+              th:object="${user}"
+              method="post">
+
+
+            <!-- FULL NAME -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Full Name
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+
+                    <input type="text"
+                           th:field="*{name}"
+                           class="form-control"
+                           placeholder="Enter your full name"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+
+                    <input type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input type="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           placeholder="Create a password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+                <small class="text-muted">
+                    Password must contain at least 8 characters.
+                </small>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Phone Number
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-telephone"></i>
+                    </span>
+
+                    <input type="tel"
+                           th:field="*{phone}"
+                           class="form-control"
+                           placeholder="Enter your phone number"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <button type="submit" class="btn-register">
+
+                <i class="bi bi-person-check me-2"></i>
+                CREATE ACCOUNT
+
+            </button>
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <p class="login-text">
+
+            Already have an account?
+
+            <a th:href="@{/login}">
+                Login
+            </a>
+
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="footer-text mb-0">
+            © 2026 GrandStay. All Rights Reserved.
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+</html>

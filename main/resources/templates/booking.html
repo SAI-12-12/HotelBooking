@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Complete Your Booking | GrandStay</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --navy: #101d2b;
+            --navy-light: #1b2d40;
+            --gold: #c6a66a;
+            --gold-light: #e4d0a5;
+            --cream: #f8f6f1;
+            --muted: #7c8792;
+            --border: #e9e5dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVBAR */
+
+        .luxury-navbar {
+            background: var(--navy);
+            padding: 17px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,.12);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light) !important;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .navbar-brand i {
+            color: var(--gold);
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: var(--gold-light) !important;
+        }
+
+        /* PAGE HERO */
+
+        .page-hero {
+            background:
+                linear-gradient(rgba(10,20,31,.85), rgba(10,20,31,.8)),
+                url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1800&q=85')
+                center/cover;
+            padding: 65px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .page-hero span {
+            color: var(--gold-light);
+            letter-spacing: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(35px, 5vw, 50px);
+            margin: 15px 0;
+        }
+
+        .page-hero p {
+            color: #d5dce3;
+        }
+
+        /* MAIN */
+
+        .booking-section {
+            padding: 55px 0 75px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 35px rgba(16,29,43,.08);
+            border: 1px solid var(--border);
+        }
+
+        .section-heading {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* HOTEL SUMMARY */
+
+        .hotel-summary {
+            background: var(--navy);
+            color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .hotel-summary img {
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            object-fit: cover;
+        }
+
+        .hotel-summary-content {
+            padding: 25px;
+        }
+
+        .hotel-summary h3 {
+            color: var(--gold-light);
+            font-size: 26px;
+        }
+
+        .hotel-summary p {
+            color: #d0d8df;
+            font-size: 14px;
+        }
+
+        .hotel-price {
+            color: var(--gold-light);
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .gold-label {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* FORM */
+
+        .form-label {
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            min-height: 49px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 .2rem rgba(198,166,106,.15);
+        }
+
+        .input-icon {
+            color: #a1844d;
+            margin-right: 5px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--navy);
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            border: 1px solid var(--border);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 6px;
+        }
+
+        .btn-back:hover {
+            background: var(--cream);
+        }
+
+        /* PRICE SUMMARY */
+
+        .price-summary {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 9px;
+            margin-top: 25px;
+        }
+
+        .price-summary h5 {
+            margin-bottom: 18px;
+        }
+
+        .price-total {
+            border-top: 1px solid #ded7ca;
+            margin-top: 15px;
+            padding-top: 15px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #99753c;
+        }
+
+        .summary-note {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* INFO BOX */
+
+        .info-box {
+            background: #f5f0e5;
+            border-left: 4px solid var(--gold);
+            padding: 16px;
+            border-radius: 5px;
+            color: #695a3d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #09131e;
+            color: white;
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--gold-light);
+        }
+
+        @media(max-width: 768px) {
+
+            .booking-card {
+                padding: 20px;
+            }
+
+            .hotel-summary img {
+                height: 210px;
+            }
+
+            .page-hero {
+                padding: 45px 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg luxury-navbar">
+
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-buildings me-2"></i>
+            GrandStay
+        </a>
+
+        <a th:href="@{/}" class="nav-link">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Hotels
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <span>GrandStay Reservations</span>
+
+        <h1>Complete Your Booking</h1>
+
+        <p>
+            Your next memorable stay begins here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING SECTION -->
+
+<section class="booking-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="booking-card">
+
+                    <div class="mb-4">
+
+                        <h2 class="section-heading">
+                            <i class="bi bi-calendar-check input-icon"></i>
+                            Reservation Details
+                        </h2>
+
+                        <p class="section-description">
+                            Please enter your details to reserve your stay.
+                        </p>
+
+                    </div>
+
+
+                    <!-- HOTEL DETAILS -->
+
+                    <div class="hotel-summary">
+
+                        <div class="row g-0">
+
+                            <div class="col-md-5">
+
+                                <img th:src="${hotel.imageUrl}"
+                                     alt="Hotel Image"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Hotel+Image';">
+
+                            </div>
+
+                            <div class="col-md-7">
+
+                                <div class="hotel-summary-content">
+
+                                    <span class="gold-label">
+                                        Your Selected Hotel
+                                    </span>
+
+                                    <h3 class="mt-2"
+                                        th:text="${hotel.hotelName}">
+                                        Hotel Name
+                                    </h3>
+
+                                    <p>
+                                        <i class="bi bi-geo-alt-fill me-2"
+                                           style="color:#c6a66a;"></i>
+
+                                        <span th:text="${hotel.location}">
+                                            Location
+                                        </span>
+                                    </p>
+
+                                    <p>
+                                        <i class="bi bi-star-fill me-2"
+                                           style="color:#c6a66a;"></i>
+
+                                        <span th:text="${hotel.rating}">
+                                            5.0
+                                        </span>
+                                        / 5 Rating
+                                    </p>
+
+                                    <div class="hotel-price">
+
+                                        ₹<span id="nightPrice"
+                                               th:text="${hotel.price}">
+                                            0
+                                        </span>
+
+                                        <small class="text-white-50 fs-6">
+                                            / night
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <div class="alert alert-danger"
+                         th:if="${error != null}">
+
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+                        <span th:text="${error}"></span>
+
+                    </div>
+
+
+                    <!-- BOOKING FORM -->
+
+                    <form th:action="@{/book/{hotelId}(hotelId=${hotel.id})}"
+                          th:object="${booking}"
+                          method="post"
+                          id="bookingForm">
+
+
+                        <!-- CUSTOMER NAME -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                <i class="bi bi-person input-icon"></i>
+                                Customer Name
+
+                            </label>
+
+                            <input type="text"
+                                   th:field="*{customerName}"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   required
+                                   maxlength="100">
+
+                        </div>
+
+
+                        <!-- CUSTOMER EMAIL -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                <i class="bi bi-envelope input-icon"></i>
+                                Email Address
+
+                            </label>
+
+                            <input type="email"
+                                   th:field="*{customerEmail}"
+                                   class="form-control"
+                                   placeholder="Enter your email address"
+                                   readonly
+                                   required>
+
+                            <small class="text-muted">
+                                Your booking will be associated with your
+                                registered email address.
+                            </small>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <!-- CHECK IN -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+
+                                    <i class="bi bi-calendar-event input-icon"></i>
+                                    Check-in Date
+
+                                </label>
+
+                                <input type="date"
+                                       th:field="*{checkInDate}"
+                                       class="form-control"
+                                       id="checkInDate"
+                                       th:attr="min=${today}"
+                                       required>
+
+                            </div>
+
+
+                            <!-- CHECK OUT -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+
+                                    <i class="bi bi-calendar-check input-icon"></i>
+                                    Check-out Date
+
+                                </label>
+
+                                <input type="date"
+                                       th:field="*{checkOutDate}"
+                                       class="form-control"
+                                       id="checkOutDate"
+                                       th:attr="min=${today}"
+                                       required>
+
+                            </div>
+
+
+                            <!-- GUESTS -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+
+                                    <i class="bi bi-people input-icon"></i>
+                                    Number of Guests
+
+                                </label>
+
+                                <input type="number"
+                                       th:field="*{guests}"
+                                       class="form-control"
+                                       min="1"
+                                       max="20"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRICE SUMMARY -->
+
+                        <div class="price-summary">
+
+                            <h5>
+                                <i class="bi bi-receipt me-2"
+                                   style="color:#a1844d;"></i>
+
+                                Booking Summary
+                            </h5>
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span class="text-muted">
+                                    Price per night
+                                </span>
+
+                                <strong>
+                                    ₹<span id="summaryPrice"
+                                           th:text="${hotel.price}">
+                                        0
+                                    </span>
+                                </strong>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span class="text-muted">
+                                    Number of nights
+                                </span>
+
+                                <strong id="numberOfNights">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between price-total">
+
+                                <span>Estimated Total</span>
+
+                                <span>
+                                    ₹<span id="totalPrice">0</span>
+                                </span>
+
+                            </div>
+
+                            <p class="summary-note mt-2 mb-0">
+                                Final price is calculated when your booking
+                                is submitted. This estimate is based on
+                                the selected dates.
+                            </p>
+
+                        </div>
+
+
+                        <!-- INFORMATION -->
+
+                        <div class="info-box mt-4">
+
+                            <i class="bi bi-shield-check me-2"></i>
+
+                            Your reservation will be checked against
+                            existing bookings before confirmation.
+                            Cancelled bookings do not block availability.
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="row g-3 mt-3">
+
+                            <div class="col-md-5">
+
+                                <a th:href="@{/}"
+                                   class="btn btn-back w-100">
+
+                                    <i class="bi bi-arrow-left me-2"></i>
+                                    Back to Hotels
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-7">
+
+                                <button type="submit"
+                                        class="btn btn-gold w-100">
+
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Confirm Booking
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="mb-0">
+        © 2026 <span>GrandStay</span>.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- PRICE CALCULATION SCRIPT -->
+
+<script th:inline="javascript">
+
+    const pricePerNight =
+        Number(/*[[${hotel.price}]]*/ 0);
+
+    const checkIn = document.getElementById("checkInDate");
+    const checkOut = document.getElementById("checkOutDate");
+
+    const nightsDisplay = document.getElementById("numberOfNights");
+    const totalDisplay = document.getElementById("totalPrice");
+
+    function updatePrice() {
+
+        if (!checkIn.value || !checkOut.value) {
+
+            nightsDisplay.textContent = "0";
+            totalDisplay.textContent = "0";
+
+            return;
+        }
+
+        const start = new Date(checkIn.value + "T00:00:00");
+        const end = new Date(checkOut.value + "T00:00:00");
+
+        const difference = end.getTime() - start.getTime();
+
+        const nights = Math.round(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        if (nights > 0) {
+
+            const total = nights * pricePerNight;
+
+            nightsDisplay.textContent = nights;
+
+            totalDisplay.textContent =
+                total.toLocaleString("en-IN");
+
+        } else {
+
+            nightsDisplay.textContent = "0";
+            totalDisplay.textContent = "0";
+        }
+    }
+
+    // Update checkout minimum when check-in changes
+    checkIn.addEventListener("change", function() {
+
+        if (checkIn.value) {
+
+            const nextDay = new Date(checkIn.value + "T00:00:00");
+
+            nextDay.setDate(nextDay.getDate() + 1);
+
+            const year = nextDay.getFullYear();
+            const month = String(nextDay.getMonth() + 1).padStart(2, "0");
+            const day = String(nextDay.getDate()).padStart(2, "0");
+
+            const minimumCheckout = `${year}-${month}-${day}`;
+
+            checkOut.min = minimumCheckout;
+
+            if (checkOut.value && checkOut.value < minimumCheckout) {
+                checkOut.value = "";
+            }
+        }
+
+        updatePrice();
+
+    });
+
+    checkOut.addEventListener("change", updatePrice);
+
+    updatePrice();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

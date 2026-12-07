@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Hotel Details | GrandStay</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+            color: #172554;
+        }
+
+        .navbar {
+            background: #172554;
+        }
+
+        .navbar-brand {
+            color: #d4af37 !important;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .main-container {
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .hotel-card, .review-card, .review-form {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .hotel-title {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .stars {
+            color: #f5a623;
+            font-size: 22px;
+        }
+
+        .rating-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .review-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .review-card {
+            border-left: 4px solid #d4af37;
+        }
+
+        .btn-gold {
+            background: #d4af37;
+            color: #172554;
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-gold:hover {
+            background: #bd9829;
+            color: #172554;
+        }
+
+        .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rating-input input {
+            display: none;
+        }
+
+        .rating-input label {
+            color: #ccc;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .rating-input input:checked ~ label,
+        .rating-input label:hover,
+        .rating-input label:hover ~ label {
+            color: #f5a623;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">GrandStay</a>
+
+        <div>
+            <a th:href="@{/}" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-house"></i> Home
+            </a>
+
+            <a sec:authorize="isAuthenticated()"
+               th:href="@{/logout}"
+               class="btn btn-outline-light btn-sm">
+                Logout
+            </a>
+
+            <a sec:authorize="isAnonymous()"
+               th:href="@{/login}"
+               class="btn btn-outline-light btn-sm">
+                Login
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    <!-- Hotel details -->
+    <div class="hotel-card">
+
+        <img th:src="${hotel.imageUrl}"
+             class="hotel-image"
+             alt="Hotel image">
+
+        <div class="mt-4">
+
+            <h2 class="hotel-title"
+                th:text="${hotel.hotelName}"></h2>
+
+            <p class="text-muted">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span th:text="${hotel.location}"></span>
+            </p>
+
+            <h4 class="text-success">
+                ₹<span th:text="${hotel.price}"></span>
+                <small class="text-muted"> / night</small>
+            </h4>
+
+            <p th:text="${hotel.description}"></p>
+
+            <a th:href="@{/book/{id}(id=${hotel.id})}"
+               class="btn btn-gold">
+                <i class="bi bi-calendar-check"></i>
+                Book Now
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Rating summary -->
+    <div class="hotel-card">
+
+        <h3 class="hotel-title">Guest Reviews & Ratings</h3>
+
+        <div class="d-flex align-items-center gap-3 mt-3">
+
+            <div class="rating-number"
+                 th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">
+            </div>
+
+            <div>
+                <div class="stars">
+                    <span th:each="star : ${#numbers.sequence(1,5)}"
+                          th:text="${star <= T(java.lang.Math).round(averageRating) ? '★' : '☆'}">
+                    </span>
+                </div>
+
+                <span class="text-muted">
+                    <span th:text="${reviewCount}"></span>
+                    customer reviews
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success"
+         th:text="${success}"></div>
+
+    <div th:if="${error}" class="alert alert-danger"
+         th:text="${error}"></div>
+
+    <!-- Submit review -->
+    <div class="review-form"
+         sec:authorize="hasRole('CUSTOMER')"
+         th:if="${!hasReviewed}">
+
+        <h4 class="hotel-title mb-3">Write Your Review</h4>
+
+        <form th:action="@{/hotel/{id}/review(id=${hotel.id})}"
+              method="post">
+
+            <label class="form-label fw-bold">
+                Give your rating
+            </label>
+
+            <div class="rating-input mb-3">
+
+                <input type="radio" id="star5"
+                       name="rating" value="5" required>
+                <label for="star5">★</label>
+
+                <input type="radio" id="star4"
+                       name="rating" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" id="star3"
+                       name="rating" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" id="star2"
+                       name="rating" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" id="star1"
+                       name="rating" value="1">
+                <label for="star1">★</label>
+
+            </div>
+
+            <label class="form-label fw-bold">
+                Your comments
+            </label>
+
+            <textarea name="comment"
+                      class="form-control mb-3"
+                      rows="4"
+                      maxlength="1000"
+                      placeholder="Share your experience..."
+                      required></textarea>
+
+            <button type="submit" class="btn btn-gold">
+                <i class="bi bi-send"></i>
+                Submit Review
+            </button>
+
+        </form>
+    </div>
+
+    <div class="alert alert-info"
+         sec:authorize="hasRole('CUSTOMER')"
+         th:if="${hasReviewed}">
+        You have already submitted a review for this hotel.
+    </div>
+
+    <div class="alert alert-info"
+         sec:authorize="isAnonymous()">
+        Please <a th:href="@{/login}">login</a> as a customer to submit a review.
+    </div>
+
+    <!-- Display reviews -->
+    <h4 class="hotel-title mb-3">Customer Experiences</h4>
+
+    <div th:if="${#lists.isEmpty(reviews)}"
+         class="alert alert-light">
+        No reviews yet. Be the first to review this hotel!
+    </div>
+
+    <div th:each="review : ${reviews}" class="review-card">
+
+        <div class="d-flex justify-content-between">
+
+            <h5 class="fw-bold"
+                th:text="${review.customerName}"></h5>
+
+            <span class="review-date"
+                  th:text="${#temporals.format(review.createdAt, 'dd MMM yyyy')}">
+            </span>
+
+        </div>
+
+        <div class="stars mb-2">
+            <span th:each="star : ${#numbers.sequence(1,5)}"
+                  th:text="${star <= review.rating ? '★' : '☆'}">
+            </span>
+        </div>
+
+        <p class="mb-0"
+           th:text="${review.comment}"></p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

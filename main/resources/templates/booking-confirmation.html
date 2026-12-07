@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Booking Confirmation | GrandStay</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f4f6;
+            font-family: Arial, sans-serif;
+        }
+
+        .receipt {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #172554;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .success-icon {
+            font-size: 55px;
+            color: #198754;
+        }
+
+        .reference {
+            background: #eef2ff;
+            border: 1px dashed #172554;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .detail-row {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-label {
+            color: #64748b;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #172554;
+        }
+
+        .total-box {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .receipt {
+                margin: 0;
+                max-width: 100%;
+                box-shadow: none;
+                padding: 15px;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <!-- HEADER -->
+    <div class="text-center mb-4">
+
+        <div class="brand">
+            <i class="bi bi-building"></i>
+            GrandStay
+        </div>
+
+        <i class="bi bi-check-circle-fill success-icon"></i>
+
+        <h2 class="mt-2">Booking Confirmed!</h2>
+
+        <p class="text-muted">
+            Your hotel reservation has been successfully completed.
+        </p>
+
+    </div>
+
+
+    <!-- BOOKING REFERENCE -->
+    <div class="reference text-center mb-4">
+
+        <p class="mb-1 text-muted">
+            Your Booking Reference Number
+        </p>
+
+        <h3 class="fw-bold text-primary"
+            th:text="${bookingReference}">
+            GS-2026-000123
+        </h3>
+
+        <small class="text-muted">
+            Please keep this reference number for future communication.
+        </small>
+
+    </div>
+
+
+    <!-- CUSTOMER DETAILS -->
+    <h5 class="fw-bold mb-3">
+        <i class="bi bi-person-circle"></i>
+        Customer Details
+    </h5>
+
+    <div class="row">
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Customer Name</div>
+            <div class="detail-value"
+                 th:text="${booking.customerName}">
+                Customer Name
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Email Address</div>
+            <div class="detail-value"
+                 th:text="${booking.customerEmail}">
+                customer@email.com
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- HOTEL DETAILS -->
+    <h5 class="fw-bold mt-4 mb-3">
+        <i class="bi bi-building"></i>
+        Hotel Details
+    </h5>
+
+    <div class="row">
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Hotel Name</div>
+            <div class="detail-value"
+                 th:text="${booking.hotel.hotelName}">
+                Hotel Name
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Location</div>
+            <div class="detail-value"
+                 th:text="${booking.hotel.location}">
+                Location
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- STAY DETAILS -->
+    <h5 class="fw-bold mt-4 mb-3">
+        <i class="bi bi-calendar-check"></i>
+        Stay Details
+    </h5>
+
+    <div class="row">
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Check-in Date</div>
+            <div class="detail-value"
+                 th:text="${booking.checkInDate}">
+                Check-in
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Check-out Date</div>
+            <div class="detail-value"
+                 th:text="${booking.checkOutDate}">
+                Check-out
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Number of Guests</div>
+            <div class="detail-value"
+                 th:text="${booking.guests}">
+                1
+            </div>
+        </div>
+
+        <div class="col-md-6 detail-row">
+            <div class="detail-label">Booking Status</div>
+
+            <div>
+                <span th:if="${booking.status == 'CONFIRMED'}"
+                      class="badge bg-success"
+                      th:text="${booking.status}">
+                    CONFIRMED
+                </span>
+
+                <span th:if="${booking.status == 'CANCELLED'}"
+                      class="badge bg-danger"
+                      th:text="${booking.status}">
+                    CANCELLED
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL PRICE -->
+    <div class="total-box mt-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h5 class="mb-1">Total Booking Amount</h5>
+                <small>Final booking price</small>
+            </div>
+
+            <h3 class="mb-0">
+                ₹<span th:text="${booking.totalPrice}">0</span>
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="text-center mt-4">
+
+        <p class="text-muted">
+            Thank you for choosing GrandStay.
+            We wish you a pleasant stay!
+        </p>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4 no-print">
+
+        <button type="button"
+                onclick="window.print()"
+                class="btn btn-primary">
+
+            <i class="bi bi-printer"></i>
+            Print Confirmation
+
+        </button>
+
+
+        <a th:href="@{/booking/confirmation/{id}/download(id=${booking.id})}"
+           class="btn btn-success">
+
+            <i class="bi bi-file-earmark-pdf"></i>
+            Download PDF
+
+        </a>
+
+
+        <a th:href="@{/customer/dashboard}"
+           class="btn btn-outline-dark">
+
+            <i class="bi bi-house"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

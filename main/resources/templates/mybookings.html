@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Bookings | GrandStay</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101d2b;
+            --navy-light: #1b2d40;
+            --gold: #c6a66a;
+            --gold-light: #e4d0a5;
+            --cream: #f8f6f1;
+            --muted: #7c8792;
+            --border: #e9e5dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .luxury-navbar {
+            background: var(--navy);
+            padding: 17px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,.12);
+        }
+
+        .navbar-brand {
+            color: var(--gold-light) !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .navbar-brand i {
+            color: var(--gold);
+        }
+
+        .nav-link {
+            color: white !important;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: var(--gold-light) !important;
+        }
+
+        .btn-logout {
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            border-radius: 5px;
+            padding: 8px 17px;
+        }
+
+        .btn-logout:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .page-hero {
+            background:
+                linear-gradient(rgba(10,20,31,.87), rgba(10,20,31,.87)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85')
+                center/cover;
+            padding: 65px 20px;
+            color: white;
+        }
+
+        .hero-label {
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(35px, 5vw, 48px);
+            margin: 14px 0;
+        }
+
+        .page-hero p {
+            color: #d5dce3;
+            font-size: 15px;
+        }
+
+        .main-content {
+            padding: 50px 0 75px;
+        }
+
+        .section-title {
+            font-size: 30px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .custom-alert {
+            border-radius: 8px;
+            border: none;
+            padding: 15px 20px;
+        }
+
+        .booking-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 7px 24px rgba(16,29,43,.05);
+            transition: all .3s ease;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(16,29,43,.12);
+            border-color: var(--gold);
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .booking-card .card-body {
+            padding: 25px;
+        }
+
+        .hotel-name {
+            font-size: 23px;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .hotel-location {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .gold-divider {
+            border-color: var(--border);
+            opacity: 1;
+            margin: 20px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1eee8;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            color: var(--muted);
+        }
+
+        .detail-value {
+            color: var(--navy);
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .price-box {
+            background: #f8f5ed;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .price-value {
+            color: #a1844d;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .reference-box {
+            background: #f5f3ed;
+            border: 1px dashed var(--gold);
+            border-radius: 7px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .reference-label {
+            color: var(--muted);
+            font-size: 11px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .reference-value {
+            color: var(--navy);
+            font-weight: 700;
+            letter-spacing: 1px;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            padding: 8px 13px;
+            border-radius: 30px;
+        }
+
+        .status-confirmed {
+            background: #e3f3e9;
+            color: #217747;
+        }
+
+        .status-cancelled {
+            background: #fce7e7;
+            color: #bd3333;
+        }
+
+        .status-completed {
+            background: #e9edf2;
+            color: #5c6875;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            color: var(--navy);
+        }
+
+        .btn-cancel {
+            background: #fff;
+            color: #b52c36;
+            border: 1px solid #d9535d;
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-cancel:hover {
+            background: #b52c36;
+            color: white;
+        }
+
+        .btn-receipt {
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-receipt:hover {
+            background: var(--navy-light);
+            color: var(--gold-light);
+        }
+
+        .btn-download {
+            background: #217747;
+            color: white;
+            border: 1px solid #217747;
+            border-radius: 5px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-download:hover {
+            background: #185b36;
+            color: white;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 55px 20px;
+            text-align: center;
+            box-shadow: 0 7px 24px rgba(16,29,43,.04);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .empty-state h3 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            background: #09131e;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--gold-light);
+        }
+
+        @media(max-width: 768px) {
+            .page-hero {
+                padding: 50px 15px;
+            }
+
+            .booking-card .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg luxury-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-buildings me-2"></i>
+            GrandStay
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a th:href="@{/}" class="nav-link">
+                        <i class="bi bi-house me-1"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item"
+                    sec:authorize="hasRole('CUSTOMER')">
+                    <a th:href="@{/customer/dashboard}" class="nav-link">
+                        <i class="bi bi-speedometer2 me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-logout">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            Logout
+                        </button>
+                    </form>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+    <div class="container">
+        <span class="hero-label">Your GrandStay Account</span>
+
+        <h1>My Reservations</h1>
+
+        <p>
+            Every journey begins with a wonderful stay.
+            View and manage your hotel reservations here.
+        </p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="main-content">
+    <div class="container">
+
+        <div class="mb-4">
+            <h2 class="section-title">
+                <i class="bi bi-calendar2-check me-2"
+                   style="color:#b39357;"></i>
+                Booking History
+            </h2>
+
+            <p class="section-subtitle">
+                View your reservation details and booking status.
+            </p>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div th:if="${success}" class="alert alert-success custom-alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span th:text="${success}"></span>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div th:if="${error}" class="alert alert-danger custom-alert">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- NO BOOKINGS -->
+        <div th:if="${#lists.isEmpty(bookings)}" class="empty-state">
+
+            <div class="empty-icon">
+                <i class="bi bi-calendar-x"></i>
+            </div>
+
+            <h3>No Reservations Yet</h3>
+
+            <p>
+                You haven't booked a hotel yet.
+                Explore our properties and plan your next stay.
+            </p>
+
+            <a th:href="@{/}" class="btn btn-gold mt-3">
+                <i class="bi bi-search me-2"></i>
+                Explore Hotels
+            </a>
+        </div>
+
+        <!-- BOOKING CARDS -->
+        <div class="row g-4"
+             th:if="${not #lists.isEmpty(bookings)}">
+
+            <div class="col-lg-6 col-xl-4"
+                 th:each="booking : ${bookings}">
+
+                <div class="booking-card">
+
+                    <!-- HOTEL IMAGE -->
+                    <img class="hotel-image"
+                         th:src="${booking.hotel.imageUrl != null and !booking.hotel.imageUrl.isEmpty()
+                                  ? booking.hotel.imageUrl
+                                  : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'}"
+                         alt="Hotel image">
+
+                    <div class="card-body">
+
+                        <!-- HOTEL NAME -->
+                        <h4 class="hotel-name"
+                            th:text="${booking.hotel.hotelName}">
+                            Hotel Name
+                        </h4>
+
+                        <!-- HOTEL LOCATION -->
+                        <p class="hotel-location mb-0">
+                            <i class="bi bi-geo-alt-fill me-1"
+                               style="color:#b39357;"></i>
+
+                            <span th:text="${booking.hotel.location}">
+                                Hotel Location
+                            </span>
+                        </p>
+
+                        <hr class="gold-divider">
+
+                        <!-- BOOKING REFERENCE -->
+                        <div class="reference-box">
+                            <span class="reference-label">
+                                <i class="bi bi-ticket-perforated me-1"></i>
+                                BOOKING REFERENCE
+                            </span>
+
+                            <span class="reference-value"
+                                  th:text="${booking.bookingReference != null
+                                      ? booking.bookingReference
+                                      : 'GS-LEGACY-' + booking.id}">
+                            </span>
+                        </div>
+
+                        <!-- CUSTOMER NAME -->
+                        <div class="detail-row">
+                            <span class="detail-label">
+                                <i class="bi bi-person me-1"></i>
+                                Customer
+                            </span>
+
+                            <span class="detail-value"
+                                  th:text="${booking.customerName}">
+                            </span>
+                        </div>
+
+                        <!-- CHECK IN -->
+                        <div class="detail-row">
+                            <span class="detail-label">
+                                <i class="bi bi-calendar-check me-1"></i>
+                                Check-in
+                            </span>
+
+                            <span class="detail-value"
+                                  th:text="${booking.checkInDate}">
+                            </span>
+                        </div>
+
+                        <!-- CHECK OUT -->
+                        <div class="detail-row">
+                            <span class="detail-label">
+                                <i class="bi bi-calendar-x me-1"></i>
+                                Check-out
+                            </span>
+
+                            <span class="detail-value"
+                                  th:text="${booking.checkOutDate}">
+                            </span>
+                        </div>
+
+                        <!-- GUESTS -->
+                        <div class="detail-row">
+                            <span class="detail-label">
+                                <i class="bi bi-people me-1"></i>
+                                Guests
+                            </span>
+
+                            <span class="detail-value"
+                                  th:text="${booking.guests}">
+                            </span>
+                        </div>
+
+                        <!-- TOTAL PRICE -->
+                        <div class="price-box">
+                            <span class="price-label">
+                                Total Booking Amount
+                            </span>
+
+                            <span class="price-value">
+                                ₹<span th:text="${booking.totalPrice}"></span>
+                            </span>
+                        </div>
+
+                        <!-- BOOKING STATUS -->
+                        <div class="mt-4 mb-3">
+
+                            <span class="detail-label me-2">
+                                Booking Status:
+                            </span>
+
+                            <span th:if="${booking.status == 'CANCELLED'}"
+                                  class="status-badge status-cancelled">
+                                <i class="bi bi-x-circle me-1"></i>
+                                CANCELLED
+                            </span>
+
+                            <span th:if="${booking.status != 'CANCELLED'
+                                          and booking.checkOutDate.isBefore(today)}"
+                                  class="status-badge status-completed">
+                                <i class="bi bi-check-circle me-1"></i>
+                                COMPLETED
+                            </span>
+
+                            <span th:if="${booking.status != 'CANCELLED'
+                                          and !booking.checkOutDate.isBefore(today)}"
+                                  class="status-badge status-confirmed">
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                CONFIRMED
+                            </span>
+                        </div>
+
+                        <!-- VIEW RECEIPT -->
+                        <a th:href="@{/booking/confirmation/{id}(id=${booking.id})}"
+                           class="btn btn-receipt w-100 mb-2">
+
+                            <i class="bi bi-receipt me-2"></i>
+                            View Booking Receipt
+
+                        </a>
+
+                        <!-- DOWNLOAD PDF -->
+                        <a th:href="@{/booking/confirmation/{id}/download(id=${booking.id})}"
+                           class="btn btn-download w-100 mb-3">
+
+                            <i class="bi bi-file-earmark-pdf me-2"></i>
+                            Download Confirmation PDF
+
+                        </a>
+
+                        <!-- CANCEL BOOKING -->
+                        <form th:if="${booking.status != 'CANCELLED'
+                                      and !booking.checkInDate.isBefore(today)}"
+                              th:action="@{/cancelMyBooking/{id}(id=${booking.id})}"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                            <button type="submit" class="btn btn-cancel w-100">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Cancel Booking
+                            </button>
+                        </form>
+
+                        <!-- ALREADY CANCELLED -->
+                        <div th:if="${booking.status == 'CANCELLED'}"
+                             class="alert alert-danger text-center mt-3 mb-0">
+
+                            <i class="bi bi-x-circle me-1"></i>
+                            This booking has been cancelled.
+                        </div>
+
+                        <!-- COMPLETED -->
+                        <div th:if="${booking.status != 'CANCELLED'
+                                      and booking.checkInDate.isBefore(today)}"
+                             class="alert alert-secondary text-center mt-3 mb-0">
+
+                            <i class="bi bi-check-circle me-1"></i>
+                            This booking is in the past.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BROWSE HOTELS -->
+        <div class="text-center mt-5">
+            <a th:href="@{/}" class="btn btn-gold">
+                <i class="bi bi-search me-2"></i>
+                Book Another Hotel
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-0">
+        © 2026 <span>GrandStay</span>.
+        All Rights Reserved.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
